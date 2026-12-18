@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Poppers Exchange — Popping events in Singapore</title>
+  <meta name="description" content="Poppers Exchange is a Singapore-based dance initiative hosting popping battles, workshops, cyphers and jams with renowned overseas guest dancers." />
+  <meta property="og:title" content="Poppers Exchange" />
+  <meta property="og:description" content="Popping battles, workshops, cyphers and jams in Singapore — with world-class guests." />
+  <meta property="og:image" content="images/logo-white.png" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ============================================================
+       You normally DON'T need to edit this file.
+       All words, dates, pictures and videos live in content/site.yml
+       ============================================================ -->
+
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="#top" class="nav__brand" aria-label="Poppers Exchange home">
+        <img src="images/logo-white.png" alt="" />
+        <span>Poppers<b>Exchange</b></span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <span class="nav__pill" aria-hidden="true"></span>
+        <a href="#about">About</a>
+        <a href="#upcoming">Upcoming</a>
+        <a href="#events">Past Events</a>
+        <a href="#guests">Guests</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#videos">Videos</a>
+      </nav>
+      <a href="#contact" class="btn btn--small btn--light nav__cta">Contact <i class="arrow"></i></a>
+      <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <video class="hero__video" id="heroVideo" muted loop playsinline autoplay hidden></video>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow" data-bind="hero.eyebrow"></p>
+          <h1 class="hero__title" id="heroTitle"></h1>
+          <p class="hero__subtitle" data-bind="hero.subtitle"></p>
+          <div class="hero__actions">
+            <a class="btn btn--red magnetic" id="heroPrimary" href="#upcoming"><span></span> <i class="arrow"></i></a>
+            <a class="btn btn--ghost magnetic" id="heroSecondary" href="#guests"><span></span> <i class="arrow"></i></a>
+          </div>
+          <a class="next-chip" id="nextChip" href="#upcoming" hidden>
+            <span class="next-chip__dot"></span>
+            <span class="next-chip__label">Next up</span>
+            <span class="next-chip__title"></span>
+            <span class="next-chip__count"></span>
+          </a>
+        </div>
+        <div class="hero__logo tilt" data-tilt-max="14">
+          <div class="hero__logo-glow"></div>
+          <img src="images/logo-white.png" alt="Poppers Exchange logo" />
+        </div>
+      </div>
+      <a href="#about" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap" aria-hidden="true"><div class="marquee"><div class="marquee__track" id="marquee"></div></div></div>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about">
+          <div class="reveal">
+            <p class="kicker">About us</p>
+            <h2 class="h2" data-bind="about.title"></h2>
+          </div>
+          <div class="about__text reveal" id="aboutText"></div>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="pillars" id="pillars"></div>
+      </div>
+    </section>
+
+    <!-- UPCOMING -->
+    <section class="section section--slant" id="upcoming">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="kicker">What's next</p>
+          <h2 class="h2">Upcoming events</h2>
+        </div>
+        <div id="upcomingList" class="upcoming"></div>
+      </div>
+    </section>
+
+    <!-- PAST EVENTS -->
+    <section class="section" id="events">
+      <div class="container">
+        <div class="section__head section__head--row reveal">
+          <div>
+            <p class="kicker">Portfolio</p>
+            <h2 class="h2">Past events</h2>
+          </div>
+          <div class="filters" id="filters" role="tablist"></div>
+        </div>
+        <div class="event-grid" id="pastList"></div>
+      </div>
+    </section>
+
+    <!-- GUESTS -->
+    <section class="section section--slant" id="guests">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="kicker">The exchange</p>
+          <h2 class="h2">Guests we've brought to Singapore</h2>
+          <p class="lead">Renowned dancers from abroad who shared their craft with our community. Tap a guest to read more.</p>
+        </div>
+        <div class="guest-grid" id="guestList"></div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="kicker">Moments</p>
+          <h2 class="h2">Gallery</h2>
+        </div>
+        <div class="gallery" id="galleryList"></div>
+      </div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section class="section section--slant" id="videos">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="kicker">Watch</p>
+          <h2 class="h2">Videos</h2>
+        </div>
+        <div class="video-grid" id="videoList"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact__card spotlight reveal">
+          <h2 class="h2" data-bind="contact.title"></h2>
+          <p class="lead" data-bind="contact.text"></p>
+          <div class="contact__actions">
+            <a class="btn btn--red magnetic" id="contactEmail" href="#"><span></span> <i class="arrow"></i></a>
+          </div>
+          <div class="socials" id="socials"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <img src="images/logo-white.png" alt="" class="footer__logo" />
+      <p>© <span id="year"></span> <span data-bind="site.name"></span> · <span data-bind="site.tagline"></span></p>
+      <a href="#top" class="footer__top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Pop-up window (event details, guest profiles, photos, videos) -->
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" id="modalPanel">
+      <button class="modal__close" data-close aria-label="Close">×</button>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" data-lb-close aria-label="Close">×</button>
+    <button class="lightbox__nav lightbox__prev" data-lb-prev aria-label="Previous">‹</button>
+    <figure class="lightbox__figure"><div id="lightboxMedia"></div><figcaption id="lightboxCaption"></figcaption></figure>
+    <button class="lightbox__nav lightbox__next" data-lb-next aria-label="Next">›</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

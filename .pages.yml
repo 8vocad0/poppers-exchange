@@ -1,0 +1,129 @@
+media:
+  input: images
+  output: images
+
+content:
+  - name: website
+    label: Website content
+    type: file
+    path: content/site.yml
+    format: yaml
+    fields:
+      - name: site
+        label: General info
+        type: object
+        fields:
+          - { name: name, label: Organisation name, type: string }
+          - { name: tagline, label: Tagline, type: string }
+          - { name: description, label: Short description (for Google), type: text }
+          - { name: email, label: Email, type: string }
+          - { name: instagram, label: Instagram link, type: string }
+          - { name: youtube, label: YouTube link, type: string }
+          - { name: tiktok, label: TikTok link, type: string }
+          - { name: facebook, label: Facebook link, type: string }
+
+      - name: hero
+        label: Top banner
+        type: object
+        fields:
+          - { name: eyebrow, label: Small text above the headline, type: string }
+          - { name: title, label: Headline (last word turns red; or wrap words in *stars*), type: string }
+          - { name: subtitle, label: Sub-headline, type: text }
+          - { name: background_video, label: Background video (optional mp4), type: file }
+          - name: primary_button
+            label: Red button
+            type: object
+            fields:
+              - { name: text, label: Text, type: string }
+              - { name: link, label: Link, type: string }
+          - name: secondary_button
+            label: Outline button
+            type: object
+            fields:
+              - { name: text, label: Text, type: string }
+              - { name: link, label: Link, type: string }
+
+      - name: about
+        label: About section
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text (leave a blank line between paragraphs), type: text }
+          - name: stats
+            label: Numbers
+            type: object
+            list: true
+            fields:
+              - { name: number, label: Number, type: number }
+              - { name: suffix, label: Symbol after number (e.g. +), type: string }
+              - { name: label, label: Label, type: string }
+          - name: pillars
+            label: What we do (cards)
+            type: object
+            list: true
+            fields:
+              - name: icon
+                label: Icon
+                type: select
+                options:
+                  values: [battle, workshop, cypher, globe, music, star]
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+
+      - name: events
+        label: Events (upcoming and past — sorted automatically by date)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Event name, type: string }
+          - { name: type, label: Type (Battle / Workshop / Jam / Cypher…), type: string }
+          - { name: date, label: Date, type: date }
+          - { name: end_date, label: End date (multi-day events only), type: date }
+          - { name: time, label: Start time (e.g. 7:30 PM), type: string }
+          - { name: venue, label: Venue, type: string }
+          - { name: cover, label: Cover image / poster, type: image }
+          - { name: summary, label: One-line summary, type: string }
+          - { name: description, label: Full description, type: text }
+          - { name: ticket_link, label: Registration / ticket link, type: string }
+          - { name: ticket_text, label: Registration button text, type: string }
+          - { name: guests, label: Guests (names exactly as in Guest list), type: string, list: true }
+          - { name: photos, label: Event photos, type: image, list: true }
+          - { name: video, label: YouTube link, type: string }
+
+      - name: guests
+        label: Guest dancers
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: country, label: Country, type: string }
+          - { name: crew, label: Crew, type: string }
+          - { name: photo, label: Photo, type: image }
+          - { name: bio, label: Biography, type: text }
+          - { name: achievements, label: Highlights / achievements, type: string, list: true }
+          - { name: instagram, label: Instagram link, type: string }
+          - { name: video, label: YouTube link, type: string }
+
+      - name: gallery
+        label: Photo gallery
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: caption, label: Caption, type: string }
+
+      - name: videos
+        label: Videos
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: url, label: YouTube link, type: string }
+
+      - name: contact
+        label: Contact section
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: button_text, label: Button text, type: string }
